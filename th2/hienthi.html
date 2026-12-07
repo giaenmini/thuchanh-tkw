@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin đăng ký</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>THÔNG TIN ĐĂNG KÝ</h2>
+        <p class="description">Kết quả thông tin đã nhập</p>
+
+        <div class="form-group">
+            <label>Họ và tên:</label>
+            <input type="text" id="fullName" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="text" id="email" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Tuổi:</label>
+            <input type="text" id="age" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Mã sinh viên:</label>
+            <input type="text" id="studentCode" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày đăng ký:</label>
+            <input type="text" id="date" readonly>
+        </div>
+
+        <div class="buttons">
+            <button onclick="quaylai()">Quay lại</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Lấy dữ liệu từ URL
+        let params = new URLSearchParams(window.location.search);
+
+        // Đổi định dạng ngày từ YYYY-MM-DD sang DD/MM/YYYY cho dễ đọc
+        let rawDate = params.get("date");
+        let formatDate = rawDate ? rawDate.split("-").reverse().join("/") : "";
+
+        // Hiển thị dữ liệu lên các ô input
+        document.getElementById("fullName").value = params.get("fullName");
+        document.getElementById("email").value = params.get("email");
+        document.getElementById("age").value = params.get("age");
+        document.getElementById("studentCode").value = params.get("studentCode");
+        document.getElementById("date").value = formatDate;
+
+        // Quay lại trang đăng ký
+        function quaylai() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
