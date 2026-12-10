@@ -1,40 +1,25 @@
-<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-</head>
-
     <style>
-        body{
-            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-        }
     </style>
+</head>
 <body>
-
-    <div>
-        <div>
-            <img src="meo.jpg" alt="Ảnh đại diện cá nhân" width="200px" style="border-radius: 50%;">
-        </div>
-
-        <h1>Tran Gia An</h1>
-        <p>Xin chào! Tôi là một sinh viên đam mê công nghệ thông tin và thiết kế web.</p>
-
-        <section>
-            <h2 style="color: rgb(245, 56, 56);">Sở thích của tôi</h2>
-            <ul style="color: rgb(24, 78, 255);">
-                <li>Đọc sách</li>
-                <li>Lập trình web & thiết kế giao diện</li>
-                <li>Chơi game và nghe nhạc</li>
-                <li>Du lịch khám phá</li>
-            </ul>
-        </section>
-
-        <div>
-            <a href="mailto:thinh7c2@email.com" class="email-btn">Liên hệ qua Email</a>
-        </div>
+    <label>Nhập họ tên:</label>
+    <input type="text" id="hoten" name="hoten" required>
+    <button onclick="xuat()">Xuất</button>
+    <br>
+    <div class="xuat">
+        <label>Xuất họ tên:</label>
+        <p id="ketqua"></p>
     </div>
 
+    <script>
+        function xuat() {
+            let ten = document.getElementById("hoten").value;
+            localStorage.setItem("hoten", ten);
+            let ht = localStorage.getItem("hoten");
+            document.getElementById("ketqua").innerText = ht;
+        }
+    </script>
 </body>
 </html>
