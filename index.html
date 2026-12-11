@@ -1,25 +1,118 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lưu và hiển thị form</title>
     <style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 0 15px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    label {
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    div {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 6px;
+    }
     </style>
+
 </head>
 <body>
-    <label>Nhập họ tên:</label>
-    <input type="text" id="hoten" name="hoten" required>
-    <button onclick="xuat()">Xuất</button>
-    <br>
-    <div class="xuat">
-        <label>Xuất họ tên:</label>
-        <p id="ketqua"></p>
+    <form onsubmit="xulyform(event)"> 
+        <label>Họ tên: </label>
+        <input type="text" id="ht" required>
+
+        <label>Email: </label>
+        <input type="email" id="email" required>
+
+        <label>Số điện thoại: </label>
+        <input type="number" id="sdt" required>
+
+        <label>Ngày sinh: </label>
+        <input type="date" id="date" required>
+
+        <button type="submit">gửi liên hệ</button>
+    </form>
+
+    <div>
+        <h2>Hiển Thị Kết Quả</h2>
+         <p id="hoten"></p>
+         <p id="emaill"></p>
+         <p id="sodt"></p>
+         <p id="ngaysinh"></p>
     </div>
 
     <script>
-        function xuat() {
-            let ten = document.getElementById("hoten").value;
-            localStorage.setItem("hoten", ten);
-            let ht = localStorage.getItem("hoten");
-            document.getElementById("ketqua").innerText = ht;
+        function hienthiten(ten, email, sdt, ngaySinh){
+            document.getElementById("hoten").innerHTML = "Xin Chào "+ ten;
+            document.getElementById("emaill").innerText = "Email: " + email;
+            document.getElementById("sodt").innerText = "Số điện thoại: " + sdt;
+            document.getElementById("ngaysinh").innerText = "Ngày sinh: " + ngaySinh; 
         }
+
+         function xulyform(event) {
+            event.preventDefault();
+            let ten = document.getElementById("ht").value;
+            let number = document.getElementById("sdt").value;
+            let mail = document.getElementById("email").value;
+            let datee = document.getElementById("date").value;
+
+            localStorage.setItem("name", ten);
+            localStorage.setItem("email", mail);
+            localStorage.setItem("sdt", number);
+            localStorage.setItem("date", datee);
+
+            hienthiten(ten, mail, number, datee);
+         }
+
+         window.onload = function(){
+            let tendaluu = localStorage.getItem("name");
+            let emaildaluu = localStorage.getItem("email");
+            let sdtdaluu = localStorage.getItem("sdt");
+            let datedaluu = localStorage.getItem("date");
+
+            if(tendaluu){
+                hienthiten(tendaluu, emaildaluu, sdtdaluu, datedaluu);
+            }
+         }
     </script>
 </body>
 </html>
